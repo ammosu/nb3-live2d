@@ -6,3 +6,4 @@ medium/medium.html
 medium/medium_images.txt
 __pycache__/
 *.pyc
+medium/threads/motion.mp4
