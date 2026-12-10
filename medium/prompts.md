@@ -1,6 +1,6 @@
 # 這次用到的 Nano Banana 3 prompt（全部）
 
-環境：Google AI Studio Playground，模型 `gemini-nano-banana-3`（Nano Banana 3），PRO 帳號不綁 API key。
+環境：Google AI Studio Playground，模型 `gemini-nano-banana-3`（Nano Banana 3）。
 設定：Output format = Images only、Aspect ratio = 3:4、Resolution = 2K（輸出 1752×2336）、Background = Transparent（PNG）、Thinking = High、Google 搜尋關閉。
 
 ## 0. 主圖（文字生圖）

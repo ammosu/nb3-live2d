@@ -8,7 +8,7 @@
 
 ## 測試環境
 
-- 生圖：用 Google AI Studio Playground，模型選 `gemini-nano-banana-3`，搭配個人 PRO 帳號（這樣不用綁 API key；我的公司帳號就要綁付費 key 才能用）。
+- 生圖：用 Google AI Studio Playground，模型選 `gemini-nano-banana-3`。
 - 設定：選 Images only、比例 3:4、解析度 2K（實際輸出 1752×2336）、Background 設為 Transparent（直接出帶透明背景的 PNG）、Thinking High，並把 Google 搜尋關掉。
 - 引擎：langcore-live2d-studio（commit `5ea6521`），核心引擎只改了一處，另外把介面上的原作者品牌拿掉（後面會細講）。
 - 切圖：用 Python 重寫了原本的 `process_rig.mjs`（用到 numpy、Pillow、SciPy）。

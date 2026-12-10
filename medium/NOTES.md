@@ -29,7 +29,6 @@
 - 每張約 40–120 秒；介面常顯示「Unknown (N times)」自動重試。
 
 ## 四、AI Studio 操作眉角
-- 公司帳號要綁付費 API key 才能用 NB3；個人 PRO 帳號（AI Pro 方案）可直接用。
 - Transparent 輸出 PNG（帶 alpha），Opaque 是 JPEG。3:4、2K = 1752×2336。
 - 每次生成完會跳「Allow Drive access」，按 Close 就好（Temporary chat 上傳的檔案仍會存進 Drive）。
 - 某回合失敗（沒出圖）之後，同一個對話再送會報「Model turns with images must start with a thought block in Nano Banana models.」→ 只能開新對話、重傳主圖。
