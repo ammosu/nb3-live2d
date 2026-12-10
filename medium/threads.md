@@ -1,4 +1,4 @@
-# Threads 串文（文章導流用，每則 < 500 字；主題：台灣ai）
+# Threads 串文（文章導流用，每則 < 500 字；主題：Nano Banana）
 
 ## 1／3（附影片：threads/motion.mp4）
 一張圖拆成會動的 Live2D，這次拆圖層全交給 Nano Banana 3 ✨
