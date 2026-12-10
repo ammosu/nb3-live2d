@@ -1,5 +1,7 @@
 # 一張圖就能做出會動的 Live2D？用 Nano Banana 3 實測拆圖層
 
+![](fig/00_cover.jpg)
+
 最近在 GitHub 逛到 [langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) 這個專案。作者在 README 裡寫到，他用 Nano Banana 3（以下簡稱 NB3）把一張角色設定圖拆成 47 層，再用自己寫的 WebGL2 引擎讓角色轉頭、眨眼、甩頭髮，不用 Live2D 官方的 Cubism SDK，程式碼也以 MIT 授權開源了。
 
 這個 repo 附了拆好的 47 層圖、最後一步的切圖腳本，還有一份給 AI coding agent 用的 Agent Skill，裡頭寫了下 prompt 的原則；不過實際用過的 prompt 跟 NB3 的原始輸出沒有放上去。我最想知道的是：**換一個全新的角色，只靠 Google AI Studio 裡的 NB3，到底能不能從頭自己做一次？** 我沒有直接跑他的 Agent Skill，而是照著它寫的原則一步步手動來。這次用的是 NB3 生成的原創角色，程式、prompt 跟數據我都放在 [ammosu/nb3-live2d](https://github.com/ammosu/nb3-live2d) 了。
