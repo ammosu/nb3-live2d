@@ -1,7 +1,7 @@
-"""直式動態說明片（1080×1920、30fps，約 28 秒），參考 X 上 NB3 拆層短片的節奏：
+"""直式動態說明片（1080×1920、30fps，約 30 秒），參考 X 上 NB3 拆層短片的節奏：
 主圖 → STEP 1 身體部件逐一跳出 → STEP 2 臉放大、五官拆細 → 合回去 → 引擎裡動起來。
 
-最後一段用引擎實錄畫面（scripts/record_canvas.py 錄的 canvas_tall_raw.webm，帶 alpha）。
+最後一段用引擎實錄的結尾編舞（scripts/record_finale.py 錄的 finale_raw.webm，帶 alpha）。
 用法: python3 -I scripts/make_motion.py medium/video/motion.mp4
 """
 import json
@@ -80,9 +80,9 @@ for lab, pid in EYE:
     EYE_IMG.append((lab, c.resize((c.width * 5, c.height * 5), Image.Resampling.LANCZOS), pid in ("eye_R_sclera", "eye_R_highlight_main", "eye_R_highlight_sub", "eye_R_starry")))
 
 # ---------- 引擎實錄（帶 alpha），裁角色、縮成同樣高度
-ENG_W = round(737 * CH_H / 1530)
-eng = subprocess.Popen(["ffmpeg", "-v", "error", "-c:v", "libvpx-vp9", "-i", str(ROOT / "medium/video/canvas_tall_raw.webm"),
-                        "-vf", f"crop=737:1530:239:258,scale={ENG_W}:{CH_H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
+ENG_W = round(856 * CH_H / 1530)
+eng = subprocess.Popen(["ffmpeg", "-v", "error", "-c:v", "libvpx-vp9", "-i", str(ROOT / "medium/video/finale_raw.webm"),
+                        "-vf", f"fps=30,crop=856:1530:180:258,scale={ENG_W}:{CH_H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
                        stdout=subprocess.PIPE)
 eng_last = [None]
 
@@ -140,7 +140,7 @@ def tile_grid(img, t, items, cols, tile, top, gap=24, label_sz=28, stagger=0.22,
 
 
 # ---------- 場景
-SCENES = [3.6, 6.0, 5.2, 3.8, 9.4]   # 秒
+SCENES = [3.6, 6.0, 5.2, 3.8, 11.2]   # 秒
 T0 = np.cumsum([0] + SCENES)
 TOTAL = T0[-1]
 
@@ -179,7 +179,7 @@ def frame(t):
             paste_alpha(img, im, (CX + bx + offs[i, 0] * (1 - k), CY + by + offs[i, 1] * (1 - k)), min(1, 0.15 + k))
     else:  # S5 動起來
         lt = t - T0[4]
-        title(img, lt, "WEBGL2 · 不需要 CUBISM SDK", "然後，她動起來了", "眨眼、換表情、甩頭髮，約 60 FPS")
+        title(img, lt, "WEBGL2 · 不需要 CUBISM SDK", "然後，她動起來了", "驚喜、大笑、說話、眨眼，頭髮跟著甩")
         e = eng_frame()
         if e is not None:
             paste_alpha(img, e, ((W - ENG_W) / 2, CY), ease(lt / 0.4))
