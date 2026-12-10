@@ -1,0 +1,135 @@
+{
+ "hair_bangs": {
+  "kind": "去背",
+  "inlier_at_origin": 0.999,
+  "n_px_sampled": 34491,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.999
+ },
+ "bangs_only": {
+  "kind": "去背",
+  "inlier_at_origin": 0.998,
+  "n_px_sampled": 29648,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.998
+ },
+ "hair_sides": {
+  "kind": "去背",
+  "inlier_at_origin": 0.999,
+  "n_px_sampled": 20191,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 1.0
+ },
+ "face_cutout": {
+  "kind": "去背",
+  "inlier_at_origin": 0.997,
+  "n_px_sampled": 16671,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.997
+ },
+ "features": {
+  "kind": "去背",
+  "inlier_at_origin": 0.987,
+  "n_px_sampled": 3053,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.988
+ },
+ "arms": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.944,
+  "n_px_sampled": 80591,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.947
+ },
+ "back_hair": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.682,
+  "n_px_sampled": 78816,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.682
+ },
+ "cardigan": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.955,
+  "n_px_sampled": 71461,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.956
+ },
+ "skirt": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.847,
+  "n_px_sampled": 112666,
+  "best_scale": 0.944,
+  "best_dx": 13,
+  "best_dy": 52,
+  "inlier_best": 0.858
+ },
+ "bag": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.94,
+  "n_px_sampled": 14076,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.94
+ },
+ "body_inner": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.396,
+  "n_px_sampled": 148203,
+  "best_scale": 1.0,
+  "best_dx": 0,
+  "best_dy": 0,
+  "inlier_best": 0.398
+ },
+ "ears": {
+  "kind": "去背＋補畫",
+  "inlier_at_origin": 0.297,
+  "n_px_sampled": 2312,
+  "best_scale": 0.95,
+  "best_dx": 48,
+  "best_dy": -32,
+  "inlier_best": 0.319
+ },
+ "face_base": {
+  "kind": "重畫",
+  "inlier_at_origin": 0.41,
+  "n_px_sampled": 33220
+ },
+ "face_base_v2": {
+  "kind": "重畫",
+  "inlier_at_origin": 0.47,
+  "n_px_sampled": 28850
+ },
+ "expr_alt": {
+  "kind": "新畫（表情）",
+  "inlier_at_origin": 0.252,
+  "n_px_sampled": 1421
+ },
+ "pout": {
+  "kind": "新畫（表情）",
+  "inlier_at_origin": 0.621,
+  "n_px_sampled": 285
+ },
+ "starry": {
+  "kind": "新畫（表情）",
+  "inlier_at_origin": 0.019,
+  "n_px_sampled": 154
+ }
+}
