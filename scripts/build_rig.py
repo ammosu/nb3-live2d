@@ -324,6 +324,26 @@ mouth_closed = keep(F, mouth_mask)
 brow_R_img = keep(F, brow_R["m"])
 brow_L_img = keep(F, brow_L["m"])
 
+
+def strip_skin(img, ref, lo=10.0, hi=45.0):
+    """NB3 的五官圖層帶了一圈比臉亮的皮膚，透明邊緣又是灰白色，疊到臉上會變成一圈淡色外框（疊影）。
+    先把圖層合成到底下的臉上，跟臉色差 < lo 的像素全透明、lo～hi 漸變，
+    再反推顏色，讓半透明邊緣疊回去剛好等於合成結果，不留灰邊。"""
+    a0 = img[..., 3:4].astype(float) / 255
+    r = ref[..., :3].astype(float)
+    comp = img[..., :3].astype(float) * a0 + r * (1 - a0)
+    d = np.linalg.norm(comp - r, axis=-1)
+    a = np.clip((d - lo) / (hi - lo), 0, 1)[..., None]
+    rgb = np.where(a > 0, (comp - r * (1 - a)) / np.maximum(a, 1e-3), 0)
+    out = np.zeros_like(img)
+    out[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    out[..., 3] = (a[..., 0] * 255).astype(np.uint8)
+    return out
+
+
+pout_img = strip_skin(L["pout"], L["face_base_v2"])
+nose_img = strip_skin(nose_img, L["face_base_v2"], lo=6.0, hi=30.0)
+
 layers = [
     ("back_hair", L["back_hair"], 12), ("arm_R", arm_R, 10), ("arm_L", arm_L, 10),
     ("body_inner", BI, 8), ("neck_shadow", neck_shadow(), 6), ("skirt_pleated", L["skirt"], 10),
@@ -339,7 +359,7 @@ layers = [
     ("eye_R_crease", eR["crease"], 4), ("eye_L_crease", eL["crease"], 4),
     ("eye_R_closed", eye_closed_R, 6), ("eye_L_closed", eye_closed_L, 6),
     ("mouth_cavity", cavity, 6), ("mouth_tongue", tongue_img, 6), ("mouth_teeth", teeth_img, 4),
-    ("mouth_lip_open", lip_open, 6), ("mouth_pout", L["pout"], 6), ("mouth_closed", mouth_closed, 6),
+    ("mouth_lip_open", lip_open, 6), ("mouth_pout", pout_img, 6), ("mouth_closed", mouth_closed, 6),
     ("brow_R", brow_R_img, 6), ("brow_L", brow_L_img, 6),
     ("hair_side_R", side_R, 10), ("hair_side_L", side_L, 10), ("hair_bangs", bangs, 10), ("ahoge", ahoge, 8),
 ]

@@ -460,10 +460,11 @@ export class Live2DWebGLRenderer {
     // 1. mouth_closed (when mouthOpen near 0)
     // 2. mouth_pout (NB3 hand-drawn cute rounded O/U mouth when pucker or funnel dominates!)
     // 3. mouth_cavity + tongue + teeth + lip_open (5-layer Stencil A/I/E open smile!)
-    const poutBlend = Math.max(
-      0,
-      Math.min(1, Math.max((mouthPucker - 0.30) * 2.2, (mouthFunnel - 0.42) * 2.1))
-    );
+    // Narrow smoothstep window: the open mouth and the O mouth have different shapes,
+    // so a long 50/50 crossfade reads as a double image. Switch quickly instead.
+    const poutScore = Math.max((mouthPucker - 0.30) * 2.2, (mouthFunnel - 0.42) * 2.1);
+    const poutT = Math.max(0, Math.min(1, (poutScore - 0.4) / 0.25));
+    const poutBlend = poutT * poutT * (3 - 2 * poutT);
     // Clean deadzone at mouthOpen <= 0.06 so closed mouth NEVER leaks a phantom open-mouth smudge
     const openAlpha = Math.max(0, Math.min(1, (mouthOpen - 0.06) * 6.5));
 
@@ -475,7 +476,7 @@ export class Live2DWebGLRenderer {
       id === 'mouth_teeth' ||
       id === 'mouth_lip_open'
     ) {
-      opacity *= openAlpha * (1 - poutBlend * 0.96);
+      opacity *= openAlpha * (1 - poutBlend);
     }
     if (id === 'mouth_teeth') {
       opacity *= Math.max(0.18, 1 - mouthPucker * 0.65 - mouthFunnel * 0.35);

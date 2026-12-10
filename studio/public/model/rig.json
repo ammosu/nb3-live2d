@@ -283,9 +283,9 @@
       "src": "./model/parts/nose.png",
       "bounds": {
         "x": 422,
-        "y": 281,
-        "w": 17,
-        "h": 24
+        "y": 282,
+        "w": 16,
+        "h": 23
       },
       "visible": true,
       "opacity": 1
@@ -798,10 +798,10 @@
       "meshRows": 6,
       "src": "./model/parts/mouth_pout.png",
       "bounds": {
-        "x": 416,
-        "y": 308,
-        "w": 33,
-        "h": 40
+        "x": 417,
+        "y": 309,
+        "w": 31,
+        "h": 38
       },
       "visible": true,
       "opacity": 1
